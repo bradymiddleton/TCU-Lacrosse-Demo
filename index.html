@@ -1231,6 +1231,7 @@ const renderVid = () => { const l = SITE.videos.filter(v => vidC==="All"||v.cat=
  $("vidOut").innerHTML = tiles; photos(); };
 $("homeVids").innerHTML = SITE.videos.slice(0,2).map((v,i) => `<button class="hv" type="button" data-vi="${i}" aria-label="Play ${esc(v.title)} with sound"><video src="${esc(v.preview||v.src)}" ${v.thumb?`poster="${esc(v.thumb)}"`:""} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="snd">Click for sound</span><span class="lab"><span><svg aria-hidden="true"><use href="#play"/></svg></span><b>${esc(v.title)}</b></span></button>`).join("");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".hv video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+else document.querySelectorAll(".hv video").forEach(v => { v.muted = true; v.defaultMuted = true; v.setAttribute("muted",""); const go = () => v.play().catch(() => {}); v.readyState > 1 ? go() : v.addEventListener("canplay", go, {once:true}); });
 $("vidCats").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; vidC = b.dataset.v; $("vidCats").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); renderVid(); });
 renderGal(); renderVid();
 const lb = $("lb"); let lbMode = "photo", lbLast = null;
